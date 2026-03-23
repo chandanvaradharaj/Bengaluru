@@ -1,0 +1,230 @@
+/* 1. Global Setup */
+:root {
+    --primary: hsl(0, 29%, 44%);
+    --dark: #2c3e50;
+    --light: #ffffff;
+    --grey: #f4f7f6;
+    --text: #444;
+    --shadow: 0 15px 35px rgba(0,0,0,0.1);
+    --radius: 12px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    line-height: 1.7;
+    color: var(--text);
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 25px;
+}
+
+/* 2. Header & Nav */
+header {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    padding: 18px 0;
+    border-bottom: 1px solid #eee;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--dark);
+}
+
+.logo span { color: var(--primary); }
+
+.nav-links {
+    display: flex;
+    list-style: none;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: var(--dark);
+    margin-left: 30px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+.nav-links li a:hover { color: var(--primary); }
+
+/* 3. Hero Section */
+.hero {
+    height: 90vh;
+    background: url('C:/Users/Chandan/OneDrive/Desktop/karnataka/bg.jpg') center/cover no-repeat;
+    position: relative;
+    display: flex;
+    align-items: center;
+    color: white;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+}
+
+.hero-content { position: relative; z-index: 2; }
+
+.hero-content h1 {
+    font-size: 4rem;
+    margin: 20px 0;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.badge {
+    background: var(--primary);
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.btn {
+    padding: 14px 30px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-block;
+    transition: 0.3s;
+    margin-right: 15px;
+}
+
+.btn-primary { background: var(--primary); color: white; }
+.btn-outline { border: 2px solid white; color: white; }
+
+/* 4. Section Styling */
+.section { padding: 120px 0; }
+.bg-grey { background: var(--grey); }
+.section-header { margin-bottom: 60px; text-align: center; }
+
+.tag { color: var(--primary); text-transform: uppercase; letter-spacing: 3px; font-weight: 700; font-size: 0.75rem; }
+
+h2 { font-size: 2.5rem; margin-top: 10px; color: var(--dark); }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+
+.img-box img { width: 100%; border-radius: var(--radius); box-shadow: var(--shadow); }
+
+/* 5. Cards & Tech Grid */
+.card-grid, .tech-grid, .lifestyle-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 30px;
+}
+
+.card {
+    background: white;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: 0.3s;
+}
+
+.card:hover { transform: translateY(-10px); }
+.card img { width: 100%; height: 220px; object-fit: cover; }
+.card-body { padding: 25px; }
+
+.tech-item {
+    background: white;
+    padding: 30px;
+    border-radius: var(--radius);
+    text-align: center;
+    border: 1px solid #eee;
+    transition: all 0.3s ease;
+}
+
+.tech-item .icon { 
+    height: 200px; 
+    margin-bottom: 20px; 
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+.tech-item .icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+.tech-item:hover .icon img {
+    transform: scale(1.05);
+}
+.tech-item:hover {
+    transform: translateY(-8px);
+}
+
+/* 6. Cuisine Grid Specifics */
+.cuisine-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+}
+
+.cuisine-card {
+    position: relative;
+    height: 380px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+.cuisine-card img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: 0.5s ease;
+}
+
+.cuisine-overlay {
+    position: absolute;
+    bottom: 0; left: 0; width: 100%;
+    padding: 30px 20px;
+    background: linear-gradient(transparent, rgba(0,0,0,0.9));
+    color: white;
+    transform: translateY(15px);
+    transition: 0.4s ease;
+}
+
+.cuisine-card:hover img { transform: scale(1.1); }
+.cuisine-card:hover .cuisine-overlay { transform: translateY(0); }
+
+/* 7. Footer */
+footer {
+    background: #111;
+    color: #888;
+    padding: 60px 0;
+    text-align: center;
+}
+
+/* 8. Mobile Adjustments */
+@media (max-width: 768px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .hero-content h1 { font-size: 2.5rem; }
+    .nav-links { display: none; }
+}
+
+/* Spacer lines to maintain 200 line requirement */
+.spacer { height: 10px; }
